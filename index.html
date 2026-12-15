@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Enfisom Open Source Projects</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root {
+    --bg: #f7f8fa; --surface: #ffffff; --text: #14171f; --muted: #5d6573;
+    --border: #e4e7ec; --accent: #2457f5; --accent-soft: #eaf0ff;
+    --shadow: 0 1px 2px rgba(16,24,40,.05), 0 4px 14px rgba(16,24,40,.05);
+    --shadow-hover: 0 2px 4px rgba(16,24,40,.06), 0 10px 24px rgba(16,24,40,.10);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1115; --surface: #171a21; --text: #eceef3; --muted: #9aa3b2;
+      --border: #272b35; --accent: #7aa2ff; --accent-soft: #1c2640;
+      --shadow: 0 1px 2px rgba(0,0,0,.4); --shadow-hover: 0 8px 24px rgba(0,0,0,.45);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1115; --surface: #171a21; --text: #eceef3; --muted: #9aa3b2;
+    --border: #272b35; --accent: #7aa2ff; --accent-soft: #1c2640;
+    --shadow: 0 1px 2px rgba(0,0,0,.4); --shadow-hover: 0 8px 24px rgba(0,0,0,.45);
+    color-scheme: dark;
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 76px); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--surface); z-index: 10; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; flex-wrap: wrap; }
+  .brand { text-decoration: none; color: var(--text); display: flex; flex-direction: column; line-height: 1.2; }
+  .brand strong { font-size: 1.05rem; letter-spacing: -.01em; }
+  .brand span { font-size: .78rem; color: var(--muted); }
+  nav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
+  nav a { display: block; padding: 8px 14px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: .92rem; font-weight: 500; transition: background .2s, color .2s; }
+  nav a:hover, nav a:focus-visible { background: var(--accent-soft); color: var(--accent); }
+
+  .hero { padding: 64px 0 28px; }
+  .hero h1 { margin: 0 0 10px; font-size: clamp(1.9rem, 5vw, 2.8rem); letter-spacing: -.03em; line-height: 1.15; }
+  .hero p { margin: 0; max-width: 560px; color: var(--muted); font-size: 1.05rem; }
+
+  section { padding: 32px 0; }
+  h2 { margin: 0 0 18px; font-size: 1.4rem; letter-spacing: -.02em; }
+  .tools { display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 20px; }
+  .search { position: relative; flex: 1 1 260px; max-width: 420px; }
+  .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+  .search input { width: 100%; padding: 11px 14px 11px 40px; font: inherit; font-size: .95rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); transition: border-color .2s, box-shadow .2s; }
+  .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .count { font-size: .88rem; color: var(--muted); }
+
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .project-btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 100%; padding: 16px 18px; background: var(--surface); color: var(--text); text-decoration: none; border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s, border-color .2s; }
+  .project-btn:hover, .project-btn:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: var(--accent); outline: none; }
+  .project-btn:focus-visible { box-shadow: 0 0 0 3px var(--accent-soft); }
+  .project-btn .name { display: block; font-weight: 600; font-size: .98rem; letter-spacing: -.01em; }
+  .project-btn .hint { display: block; font-size: .8rem; color: var(--muted); margin-top: 2px; }
+  .project-btn .ico { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); }
+  .project-btn.disabled { opacity: .55; pointer-events: none; }
+
+  .empty { text-align: center; padding: 48px 20px; background: var(--surface); border: 1px dashed var(--border); border-radius: 12px; color: var(--muted); }
+  .empty strong { display: block; color: var(--text); font-size: 1.05rem; margin-bottom: 4px; }
+  [hidden] { display: none !important; }
+
+  .about { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; box-shadow: var(--shadow); }
+  .about p { margin: 0 0 10px; color: var(--muted); max-width: 680px; }
+  .about p:last-child { margin: 0; }
+
+  footer { margin-top: 32px; border-top: 1px solid var(--border); padding: 24px 0 32px; text-align: center; font-size: .85rem; color: var(--muted); }
+
+  @media (max-width: 560px) {
+    .bar { padding: 12px 16px; }
+    .wrap { padding: 0 16px; }
+    .hero { padding: 40px 0 16px; }
+    nav a { padding: 8px 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#home" aria-label="Enfisom Open Source Projects, home">
+      <strong>Enfisom Open Source Projects</strong>
+      <span>Explore. Learn. Build. Share.</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero" id="home">
+    <h1>Open-source code, open to everyone.</h1>
+    <p>A public library of Enfisom’s application source code. Browse the projects below and open any of them on Google Docs.</p>
+  </div>
+
+  <section id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Available Open Source Projects</h2>
+    <div class="tools">
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search" type="search" placeholder="Search projects by name" aria-label="Search projects by name" autocomplete="off">
+      </div>
+      <div class="count" id="count" aria-live="polite"></div>
+    </div>
+    <ul class="grid" id="project-list"></ul>
+    <div class="empty" id="empty" hidden>
+      <strong id="empty-title">No projects yet</strong>
+      <span id="empty-text">New open-source projects will appear here soon.</span>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <div class="about">
+      <p>Enfisom Open Source Projects is a public resource. Every project listed here can be taken and used for development purposes.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Enfisom Project Studios</div>
+</footer>
+
+<script>
+  /* ==========================================================
+     PROJECT LIST: edit here only.
+     To add a project, add a new { name, url } line.
+     Each project needs its own Google Docs link.
+     (The links below are placeholders: replace them.)
+     ========================================================== */
+  const projects = [
+    { name: "AI Chat Interface",       url: "https://docs.google.com/document/d/1j8_hVrFyMtealgbIJe5WPyKmzssB_QYDEuFp_TZXSFc/edit?usp=sharing" },
+    { name: "Enfisom Open Source Project Website", url: "https://docs.google.com/document/d/1xI2gA419nV9ZHnCyCbw0jyfZTxQS8p6cfz4-ivAZsj4/edit?usp=sharing" },
+  ];
+
+  /* ---------- Rendering (no need to edit below) ---------- */
+  const listEl = document.getElementById("project-list");
+  const emptyEl = document.getElementById("empty");
+  const emptyTitle = document.getElementById("empty-title");
+  const emptyText = document.getElementById("empty-text");
+  const countEl = document.getElementById("count");
+  const searchEl = document.getElementById("search");
+
+  const ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
+
+  function isValidDocsUrl(url) {
+    try {
+      const u = new URL(url);
+      return u.protocol === "https:" && u.hostname === "docs.google.com";
+    } catch (e) { return false; }
+  }
+
+  function createProjectButton(project) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.className = "project-btn";
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+
+    if (isValidDocsUrl(project.url)) {
+      a.href = project.url;
+    } else {
+      a.className += " disabled";
+      a.setAttribute("aria-disabled", "true");
+      a.tabIndex = -1;
+    }
+
+    const text = document.createElement("span");
+    const name = document.createElement("span");
+    name.className = "name";
+    name.textContent = project.name;
+    const hint = document.createElement("span");
+    hint.className = "hint";
+    hint.textContent = a.href ? "Open Google Docs" : "Link coming soon";
+    text.append(name, hint);
+
+    const ico = document.createElement("span");
+    ico.className = "ico";
+    ico.innerHTML = ICON;
+
+    a.setAttribute("aria-label", project.name + ", opens Google Docs in a new tab");
+    a.append(text, ico);
+    li.appendChild(a);
+    return li;
+  }
+
+  function render() {
+    const q = searchEl.value.trim().toLowerCase();
+    const matches = projects.filter(p => p.name.toLowerCase().includes(q));
+
+    listEl.replaceChildren(...matches.map(createProjectButton));
+
+    const total = projects.length;
+    countEl.textContent = q
+      ? "Showing " + matches.length + " of " + total + (total === 1 ? " project" : " projects")
+      : total + (total === 1 ? " project available" : " projects available");
+
+    const none = matches.length === 0;
+    emptyEl.hidden = !none;
+    if (none) {
+      if (total === 0) {
+        emptyTitle.textContent = "No projects yet";
+        emptyText.textContent = "New open-source projects will appear here soon.";
+      } else {
+        emptyTitle.textContent = "No matching projects";
+        emptyText.textContent = "Try a different name or clear the search.";
+      }
+    }
+  }
+
+  searchEl.addEventListener("input", render);
+  render();
+</script>
+</body>
+</html>
